@@ -1,0 +1,41 @@
+name: Validate cards
+
+# Runs whenever card data or the validator changes.
+on:
+  push:
+    paths:
+      - "cards/**"
+      - "scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Fails the run on invalid JSON, duplicate IDs, or bad dates/status.
+      # --write rebuilds cards/index.json so Certificate ID search stays correct.
+      - name: Validate and rebuild index
+        run: node scripts/validate-cards.js --write
+
+      # Commit the rebuilt index only if it changed. A second run finds no change,
+      # so there is no loop. Vercel deploys this commit automatically.
+      - name: Commit index if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add cards/index.json
+          if git diff --cached --quiet; then
+            echo "No index changes."
+          else
+            git commit -m "chore: rebuild cards index"
+            git push
+          fi
