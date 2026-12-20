@@ -1,0 +1,12 @@
+{
+  "cardId": "REPLACE_WITH_CARD_ID",
+  "certificateId": "CERT-REPLACE_WITH_CARD_ID",
+  "holderName": "",
+  "qualification": "",
+  "companyName": "",
+  "department": "",
+  "issueDate": "YYYY-MM-DD",
+  "expiryDate": "YYYY-MM-DD",
+  "status": "valid",
+  "notes": ""
+}
