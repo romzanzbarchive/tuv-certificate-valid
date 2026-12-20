@@ -1,0 +1,12 @@
+{
+  "cardId": "11223355",
+  "certificateId": "CERT-11223355",
+  "holderName": "Md. Rahim Uddin",
+  "qualification": "Crane Operator",
+  "companyName": "ABC Engineering Ltd.",
+  "department": "Operations",
+  "issueDate": "2025-06-01",
+  "expiryDate": "2027-05-31",
+  "status": "valid",
+  "notes": "Optional"
+}
