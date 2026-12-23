@@ -1,5 +1,4 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/card/:id", "destination": "/card.html" }],
-  "headers": [{ "source": "/cards/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+  "trailingSlash": false
 }
