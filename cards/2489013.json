@@ -1,12 +1,19 @@
 {
-  "cardId": "2489013",
-  "certificateId": "CERT-2489013",
-  "holderName": "Md. Rahim Uddin",
-  "qualification": "Crane Operator",
-  "companyName": "ABC Engineering Ltd.",
-  "department": "Operations",
-  "issueDate": "2025-06-01",
-  "expiryDate": "2027-05-31",
+  "cardId": "257312",
+  "idNo": "2525182362",
+  "name": "Abu Sayed Afzal",
+  "company": "Al Motairi Contracting Co.",
+  "qualification": "Rigger Level III",
+  "issueDate": "20/05/2023",
+  "expiryDate": "19/05/2024",
   "status": "valid",
-  "notes": "Optional"
+  "phone1": "+966 56 353 9517",
+  "phone2": "+966 59 400 1033",
+  "email": "info@toveleeds.com",
+  "website": "www.toveleeds.com",
+  "headOffice": "Manchester, United Kingdom",
+  "branchOffice": "Riyadh, Kingdom of Saudi Arabia",
+  "trainingStatement": "The holder of this card has successfully completed the training on Safety and Safe Operation. He is approved / certified after assessment listed on front side.",
+  "governmentNotice": "This is not a Government License",
+  "disclaimer": "TOVE LEEDS has no liability for any errors committed by the holder of this card while assessing the designated duty."
 }
