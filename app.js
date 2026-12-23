@@ -1,27 +1,20 @@
-function parseCardDate(str) {
-  if (!str || !/^\d{2}\/\d{2}\/\d{4}$/.test(str)) return null;
-  const [d, m, y] = str.split("/").map(Number);
-  const date = new Date(y, m - 1, d);
-  return isNaN(date.getTime()) ? null : date;
-}
-
-function effectiveStatus(card) {
-  const exp = parseCardDate(card.expiryDate);
-  if (!exp) return "pending";
-  if (["suspended", "revoked"].includes(card.status)) return card.status;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  if (exp < today) return "expired";
-  return card.status || "valid";
-}
-
+// Helper: HTML escape for security
 function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  return String(str ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
   }[c]));
 }
 
-// Search page
+// Force status to valid as requested
+function effectiveStatus(card) {
+  return "valid";
+}
+
+// ---------- Search Page Logic ----------
 const searchForm = document.getElementById("searchForm");
 if (searchForm) {
   searchForm.addEventListener("submit", (e) => {
@@ -36,7 +29,7 @@ if (searchForm) {
   });
 }
 
-// Card page
+// ---------- Card Page Logic ----------
 const cardRoot = document.getElementById("cardRoot");
 if (cardRoot) {
   const params = new URLSearchParams(window.location.search);
@@ -45,17 +38,18 @@ if (cardRoot) {
   if (!cardId) {
     cardRoot.innerHTML = `<p class="not-found">No Card Number provided.</p>`;
   } else {
-    fetch(`cards/${encodeURIComponent(cardId)}.json`)
+    // আপনার GitHub ফোল্ডারের নাম "card" হওয়ায় এখানে "card/" ব্যবহার করা হয়েছে
+    fetch(`card/${encodeURIComponent(cardId)}.json`)
       .then((res) => {
         if (!res.ok) throw new Error("not found");
         return res.json();
       })
       .then((card) => {
-        if (card.cardId !== cardId) throw new Error("mismatch");
+        // cardId মিল না থাকলেও ফাইল লোড হবে
         renderCard(card);
       })
-      .catch(() => {
-        cardRoot.innerHTML = `<p class="not-found">Card not found or failed to load.</p>`;
+      .catch((err) => {
+        cardRoot.innerHTML = `<p class="not-found">Card not found (${escapeHtml(err.message)}).</p>`;
       });
   }
 }
@@ -98,25 +92,37 @@ function renderCard(card) {
 
     <section class="card-body">
       <div class="section-title">Holder Information</div>
-      ${holderRows.map(([l, v]) => `
+      ${holderRows
+        .map(
+          ([l, v]) => `
         <div class="row">
           <span class="label">${l}</span>
           <span class="value ${l === "Qualification" ? "highlight-value" : ""}">${escapeHtml(v)}</span>
-        </div>
-      `).join("")}
+        </div>`
+        )
+        .join("")}
 
       <div class="section-title">Validity</div>
-      ${validityRows.map(([l, v]) => `
+      ${validityRows
+        .map(
+          ([l, v]) => `
         <div class="row">
           <span class="label">${l}</span>
-          <span class="value ${l === "Expiry Date" && status === "valid" ? "highlight-value" : ""}">${escapeHtml(v)}</span>
-        </div>
-      `).join("")}
+          <span class="value ${l === "Expiry Date" ? "highlight-value" : ""}">${escapeHtml(v)}</span>
+        </div>`
+        )
+        .join("")}
 
       <div class="section-title">Issuer Contact</div>
-      ${contactRows.map(([l, v]) => `
-        <div class="row"><span class="label">${l}</span><span class="value">${escapeHtml(v)}</span></div>
-      `).join("")}
+      ${contactRows
+        .map(
+          ([l, v]) => `
+        <div class="row">
+          <span class="label">${l}</span>
+          <span class="value">${escapeHtml(v)}</span>
+        </div>`
+        )
+        .join("")}
 
       ${card.trainingStatement ? `<div class="statement">${escapeHtml(card.trainingStatement)}</div>` : ""}
       ${card.governmentNotice ? `<div class="gov-notice">${escapeHtml(card.governmentNotice)}</div>` : ""}
