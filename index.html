@@ -18,24 +18,22 @@
       overflow-x: hidden;
     }
 
-    /* Card Container */
     .card {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: #111111;
       border: 1px solid #2a2a2a;
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-      animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(25px);
     }
 
-    /* Header */
     .header {
-      background: linear-gradient(180deg, #1a1a1a 0%, #111111 100%);
-      padding: 20px;
+      background: linear-gradient(180deg, #1c1c1c 0%, #111111 100%);
+      padding: 22px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -43,103 +41,70 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 42px; height: 42px;
-      background: #ffffff;
-      color: #000000;
+      width: 44px; height: 44px;
+      background: #ffffff; color: #000000;
       border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
       font-weight: 900; font-size: 22px;
-      box-shadow: 0 4px 12px rgba(255,255,255,0.15);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
     }
-    .brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
-    .brand-text p { font-size: 11px; color: #888; letter-spacing: 0.3px; }
+    .brand-text h1 { font-size: 17px; font-weight: 800; color: #fff; }
+    .brand-text p { font-size: 11px; color: #8a8a8a; margin-top: 2px; }
 
-    /* Status Badge */
     .badge {
-      display: flex; align-items: center; gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px; font-weight: 700; letter-spacing: 1px;
-      background: #1f1f1f;
-      border: 1px solid #333;
-      color: #fff;
+      display: flex; align-items: center; gap: 7px;
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; letter-spacing: 1.2px;
+      background: #1e1e1e; border: 1px solid #ffffff; color: #ffffff;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
     }
-    .badge.expired { color: #bbb; border-color: #444; }
     .dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: #fff;
+      background: #ffffff;
       animation: pulse 1.8s infinite;
     }
-    .badge.expired .dot { background: #888; animation: none; }
 
-    /* Body */
     .body { padding: 24px 20px; }
     .section-title {
-      font-size: 11px; font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #777;
-      margin-bottom: 14px;
-      text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      color: #777; margin-bottom: 14px; text-transform: uppercase;
     }
     .row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #1e1e1e;
-      font-size: 14px;
-      opacity: 0;
+      padding: 11px 0; border-bottom: 1px solid #1e1e1e;
+      font-size: 14px; opacity: 0;
       animation: slideIn 0.5s ease forwards;
     }
-    .row:last-child { border-bottom: none; }
-    .row .label { color: #888; font-weight: 400; }
+    .row:nth-child(1) { animation-delay: 0.10s; }
+    .row:nth-child(2) { animation-delay: 0.16s; }
+    .row:nth-child(3) { animation-delay: 0.22s; }
+    .row:nth-child(4) { animation-delay: 0.28s; }
+    .row:nth-child(5) { animation-delay: 0.34s; }
+    .row .label { color: #888; }
     .row .value { font-weight: 600; color: #fff; text-align: right; }
 
-    /* Staggered animation delays */
-    .row:nth-child(1) { animation-delay: 0.1s; }
-    .row:nth-child(2) { animation-delay: 0.15s; }
-    .row:nth-child(3) { animation-delay: 0.2s; }
-    .row:nth-child(4) { animation-delay: 0.25s; }
-    .row:nth-child(5) { animation-delay: 0.3s; }
-
     .pill {
-      background: #222;
-      border: 1px solid #444;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #fff;
+      background: #222; border: 1px solid #fff;
+      padding: 5px 12px; border-radius: 8px;
+      font-size: 12px; font-weight: 800; color: #fff;
     }
-    .pill.expired { border-color: #555; color: #aaa; }
 
-    /* Footer Message */
     .footer-note {
-      margin-top: 20px;
-      padding: 14px;
-      background: #181818;
-      border-left: 3px solid #fff;
-      border-radius: 6px;
-      font-size: 12px;
-      color: #ccc;
-      line-height: 1.5;
-      animation: fadeIn 0.8s ease 0.5s forwards;
-      opacity: 0;
+      margin-top: 22px; padding: 15px;
+      background: #181818; border-left: 3px solid #fff;
+      border-radius: 8px; font-size: 12.5px; color: #ccc; line-height: 1.5;
+      animation: fadeIn 0.8s ease 0.5s forwards; opacity: 0;
     }
 
-    /* Keyframe Animations */
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
     @keyframes slideIn {
-      from { opacity: 0; transform: translateX(-10px); }
+      from { opacity: 0; transform: translateX(-12px); }
       to { opacity: 1; transform: translateX(0); }
     }
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
+    @keyframes fadeIn { to { opacity: 1; } }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
-      70% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0); }
       100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
     }
   </style>
@@ -147,91 +112,65 @@
 <body>
 
   <div class="card">
-    <!-- Header -->
     <div class="header">
       <div class="brand">
         <div class="logo">✓</div>
         <div class="brand-text">
-          <h1>Verification</h1>
+          <h1 id="brandTitle">TOVELEEDS</h1>
           <p>Certification & Inspection</p>
         </div>
       </div>
-      <div class="badge expired" id="statusBadge">
+      <div class="badge">
         <span class="dot"></span>
-        <span id="statusText">EXPIRED</span>
+        <span>VALID</span>
       </div>
     </div>
 
-    <!-- Body -->
     <div class="body">
       <div class="section-title">Holder Information</div>
 
-      <div class="row">
-        <span class="label">Card No.</span>
-        <span class="value">257312</span>
-      </div>
-      <div class="row">
-        <span class="label">ID No.</span>
-        <span class="value">2525182362</span>
-      </div>
-      <div class="row">
-        <span class="label">Name</span>
-        <span class="value">ABU SAYED AFZAL</span>
-      </div>
-      <div class="row">
-        <span class="label">Company</span>
-        <span class="value">Al Motairi Contracting Co.</span>
-      </div>
-      <div class="row">
-        <span class="label">Qualification</span>
-        <span class="pill expired">RIGGER LEVEL III</span>
-      </div>
+      <div class="row"><span class="label">Card No.</span><span class="value" id="cardNo">...</span></div>
+      <div class="row"><span class="label">ID No.</span><span class="value" id="idNo">...</span></div>
+      <div class="row"><span class="label">Name</span><span class="value" id="name">...</span></div>
+      <div class="row"><span class="label">Company</span><span class="value" id="company">...</span></div>
+      <div class="row"><span class="label">Qualification</span><span class="pill" id="qualification">...</span></div>
 
       <div class="section-title" style="margin-top: 24px;">Validity</div>
-      <div class="row">
-        <span class="label">Issue Date</span>
-        <span class="value">20-05-2023</span>
-      </div>
-      <div class="row">
-        <span class="label">Expiry Date</span>
-        <span class="pill expired">19-05-2024</span>
-      </div>
+      <div class="row"><span class="label">Issue Date</span><span class="value" id="issueDate">...</span></div>
+      <div class="row"><span class="label">Expiry Date</span><span class="pill" id="expiryDate">...</span></div>
 
       <div class="section-title" style="margin-top: 24px;">Issuer Contact</div>
-      <div class="row">
-        <span class="label">Head Office</span>
-        <span class="value">Dammam - Kingdom of<br/>Saudi Arabia</span>
-      </div>
-      <div class="row">
-        <span class="label">Email</span>
-        <span class="value">info@inspectify-sa.com</span>
-      </div>
-      <div class="row">
-        <span class="label">Website</span>
-        <span class="value">www.inspectify-sa.com</span>
-      </div>
+      <div class="row"><span class="label">Head Office</span><span class="value">Dammam - Kingdom of<br/>Saudi Arabia</span></div>
+      <div class="row"><span class="label">Email</span><span class="value">info@inspectify-sa.com</span></div>
+      <div class="row"><span class="label">Website</span><span class="value">www.inspectify-sa.com</span></div>
 
-      <div class="footer-note" id="footerNote">
-        The holder of this card has an expired certification record.
+      <div class="footer-note">
+        The holder of this card has successfully passed the certification requirements.
       </div>
     </div>
   </div>
 
   <script>
-    // আপনার কার্ডের মেয়াদ চেক করার লজিক
-    const expiryDate = "19/05/2024";
-    const [d, m, y] = expiryDate.split("/").map(Number);
-    const isExpired = new Date() > new Date(y, m - 1, d, 23, 59, 59);
+    // এখানে আপনার JSON ফাইলের পাথ দিন।
+    // যদি ফাইলটি রুটে থাকে: 'card.json'
+    // যদি 'card' ফোল্ডারের ভেতরে থাকে: 'card/data.json' বা 'card/card.json'
+    fetch('card.json')
+      .then(res => res.json())
+      .then(data => {
+        // যদি JSON একটি অবজেক্ট হয়:
+        const card = Array.isArray(data) ? data[0] : data;
 
-    const badge = document.getElementById("statusBadge");
-    const statusText = document.getElementById("statusText");
-    const footer = document.getElementById("footerNote");
-
-    if (!isExpired) {
-      badge.classList.remove("expired");
-      statusText.textContent = "VALID";
-      footer.textContent = "The holder of this card has successfully passed the certification requirements.";
-    }
+        document.getElementById('cardNo').textContent = card.cardNo || card.CardNo || '-';
+        document.getElementById('idNo').textContent = card.idNo || card.IDNo || '-';
+        document.getElementById('name').textContent = card.name || card.Name || '-';
+        document.getElementById('company').textContent = card.company || card.Company || '-';
+        document.getElementById('qualification').textContent = card.qualification || card.Qualification || card.trade || '-';
+        document.getElementById('issueDate').textContent = card.issueDate || card.IssueDate || '-';
+        document.getElementById('expiryDate').textContent = card.expiryDate || card.ExpiryDate || '-';
+      })
+      .catch(err => {
+        console.error('JSON লোড করতে সমস্যা:', err);
+      });
   </script>
 </body>
 </html>
